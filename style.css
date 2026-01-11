@@ -1,0 +1,661 @@
+:root {
+    --primary-blue: #0029FF;
+    --primary-hover: #0022D6;
+    --header-bg: #F0F0F0;
+    --bg-color: #FFFFFF;
+    --text-main: #1C1C1C;
+    --text-secondary: #606060;
+    --accent-light: #E9ECEF;
+    --card-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-opensans: 'Open Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-poppins);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* Header */
+.main-header {
+    height: 90px;
+    background-color: var(--header-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    /* Softer shadow */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 40px;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 24px;
+    color: #000;
+}
+
+.top-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-item {
+    width: 40px;
+    height: 40px;
+    background: #3683F0;
+    /* Blue circle */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.nav-item:hover {
+    transform: scale(1.1);
+}
+
+.nav-item.profile-pic {
+    background: #ccc;
+}
+
+/* Placeholder */
+.nav-item.more-menu {
+    background: transparent;
+    color: #3683F0;
+    font-size: 20px;
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 90px);
+}
+
+/* Journey Board Sidebar */
+.journey-board {
+    background: #FDFDFD;
+    box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: fixed;
+    left: 0;
+    top: 90px;
+    bottom: 0;
+    z-index: 900;
+    overflow: hidden;
+    width: 392px;
+    /* Expanded Width */
+    border-radius: 0 20px 20px 20px;
+}
+
+.journey-board.collapsed {
+    width: 132px;
+    background: #FDFDFD;
+    box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 0 20px 20px 20px;
+}
+
+/* Header inside JB */
+.jb-header {
+    background: #000000;
+    color: white;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-top-right-radius: 20px;
+}
+
+.jb-title {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s;
+}
+
+.jb-toggle {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    /* Ensure center alignment */
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.jb-toggle i {
+    font-size: 20px;
+}
+
+/* Collapsed State Specifics */
+.journey-board.collapsed .jb-header {
+    padding: 0;
+    justify-content: center;
+    /* Center the icons when collapsed */
+    width: 132px;
+    /* Full width of the collapsed block */
+}
+
+/* When collapsed, we hide the title and content list */
+.journey-board.collapsed .jb-title {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    margin: 0;
+}
+
+.journey-board.collapsed .jb-content {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+    /* Fully remove from flow to allow layout changes if needed */
+}
+
+.journey-board.collapsed .jb-toggle {
+    transform: rotate(180deg);
+    margin-right: 0;
+    /* Remove potential margin from expanded state */
+}
+
+/* The '1' Icon when collapsed */
+.jb-collapsed-view {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding-top: 20px;
+    opacity: 0;
+    transition: opacity 0.3s 0.1s;
+}
+
+.journey-board.collapsed .jb-collapsed-view {
+    display: flex;
+    opacity: 1;
+}
+
+.jb-icon-circle {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #0029FF;
+    border-radius: 15px;
+    /* Rounded square/circle mix */
+    color: #0029FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+    background: #FFF;
+}
+
+/* List Items (Expanded) */
+.jb-content {
+    padding: 25px 30px;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.jb-content ul {
+    list-style: none;
+}
+
+.jb-content li {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 15px;
+}
+
+.jb-bullet {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background: black;
+    border-radius: 50%;
+}
+
+.jb-item.active .jb-text {
+    color: black;
+    font-weight: 700;
+}
+
+.jb-item.active .jb-bullet {
+    background: black;
+}
+
+
+/* Main Content Transitions */
+.main-content {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: 180px;
+    /* Space for collapsed (132px + gap) */
+    margin-right: 120px;
+    /* Notice board + gap */
+    padding: 40px;
+}
+
+/* When expanded, push content */
+body:has(.journey-board:not(.collapsed)) .main-content {
+    margin-left: 440px;
+    /* 392px + gap */
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.project-title {
+    color: var(--primary-blue);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Main Content - Submit Button */
+.btn-submit {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 14px;
+}
+
+.btn-submit:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 41, 255, 0.3);
+}
+
+.project-summary {
+    background: var(--accent-light);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.card {
+    background: #FFFFFF;
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08);
+    /* Premium soft shadow */
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    background: #000000;
+    color: white;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    /* Center title */
+    align-items: center;
+    position: relative;
+    padding: 0 15px;
+}
+
+.card-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.info-icon {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+}
+
+.card-description {
+    padding: 15px;
+    border-bottom: 1px solid #E0E0E0;
+    background: #FCFCFC;
+    font-size: 14px;
+}
+
+.card-body {
+    flex-grow: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Specifics */
+.video-container {
+    flex-grow: 1;
+    background: #000;
+}
+
+.thread-section {
+    padding: 20px;
+}
+
+.thread-header {
+    display: flex;
+    align-items: center;
+    background: #FEFFC033;
+    /* Light yellow tint? */
+    padding: 5px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.thread-header i {
+    margin-right: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #000;
+}
+
+.input-group textarea,
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    background: #F6F6F6;
+    /* Light grey input bg */
+    border: 1px solid #D9D9D9;
+    /* Border */
+    border-radius: 10px;
+    resize: none;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.thread-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.thread-inputs .input-group {
+    flex: 1;
+}
+
+.thread-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.action-icons i {
+    margin-right: 10px;
+    font-size: 18px;
+    color: #606060;
+    cursor: pointer;
+}
+
+.select-wrapper select {
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+    margin-left: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.btn-add-subthread {
+    background: #0029FF;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.summary-input textarea {
+    height: 80px;
+}
+
+/* Editor */
+.editor-container {
+    padding: 20px;
+}
+
+.rich-editor {
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-toolbar {
+    background: #FCFCFC;
+    padding: 8px;
+    border-bottom: 1px solid #E0E0E0;
+    font-size: 12px;
+    display: flex;
+    gap: 15px;
+    color: #606060;
+}
+
+.editor-icons {
+    padding: 5px 10px;
+    border-bottom: 1px solid #E0E0E0;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: #606060;
+}
+
+.editor-content-area {
+    flex-grow: 1;
+    border: none;
+    resize: none;
+    padding: 15px;
+    outline: none;
+}
+
+/* Accordion */
+.accordion {
+    padding: 20px;
+}
+
+.accordion-item {
+    margin-bottom: 15px;
+}
+
+.accordion-header {
+    background: #F2F2F2;
+    padding: 10px;
+    border: 1px solid #D9D9D9;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.accordion-header i {
+    margin-right: 15px;
+    transition: rotate 0.3s;
+}
+
+.accordion-content {
+    padding: 15px;
+    font-size: 14px;
+    color: #000;
+}
+
+.read-more {
+    display: block;
+    margin-top: 10px;
+    color: #606060;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Floating Actions */
+.floating-actions {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 950;
+}
+
+.fab-item {
+    width: 50px;
+    height: 50px;
+    background: #0029FF;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Notice Board Sidebar */
+.notice-board {
+    width: 95px;
+    /* Strip width */
+    position: fixed;
+    right: 0;
+    top: 90px;
+    bottom: 0;
+    background: #FFFFFF;
+    display: flex;
+    justify-content: flex-end;
+    /* Align strip to right */
+    pointer-events: none;
+    /* Let clicks pass through empty space if any */
+    z-index: 900;
+}
+
+.nb-strip {
+    width: 50px;
+    /* Reduced width closer to design */
+    background: #000000;
+    height: 350px;
+    /* Partial height or full? Design shows pill shape. Let's do partial. */
+    border-radius: 30px 0 0 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    pointer-events: auto;
+}
+
+.nb-close {
+    font-size: 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.nb-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 16px;
+    letter-spacing: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 60px;
+        /* Smaller collapsed sidebar */
+        margin-right: 0;
+        padding: 20px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-board.collapsed {
+        width: 50px;
+    }
+
+    .journey-board {
+        position: fixed;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    body:has(.journey-board:not(.collapsed)) .main-content {
+        margin-left: 60px;
+        /* Overlay */
+    }
+
+    .notice-board {
+        display: none;
+    }
+
+    /* Hide on mobile? */
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Thought - Technical Project Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="https://deepthought.education/assets/images/logo/logo.svg" alt="Deep Thought Logo" class="logo">
+        </div>
+        <nav class="top-nav">
+            <div class="nav-item active"><i class="fa-solid fa-house"></i></div>
+            <div class="nav-item"><i class="fa-solid fa-binoculars"></i></div>
+            <div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <div class="nav-item"><i class="fa-solid fa-bell"></i></div>
+            <div class="nav-item profile-pic"></div>
+            <div class="nav-item more-menu"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+        </nav>
+    </header>
+
+    <!-- Sidebars & Main Layout -->
+    <div class="app-container">
+
+        <!-- Left Sidebar: Journey Board -->
+        <!-- State 1: Collapsed (default) or State 2: Expanded can be toggled via class -->
+        <aside class="journey-board collapsed" id="journeyBoard">
+            <div class="jb-header">
+                <h3 class="jb-title">Journey Board</h3>
+                <button class="jb-toggle" id="jbToggleBtn">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="jb-content">
+                <ul>
+                    <li class="jb-item active">
+                        <span class="jb-bullet">1</span>
+                        <span class="jb-text">Explore the world of management</span>
+                    </li>
+                    <li class="jb-item">
+                        <span class="jb-bullet"></span>
+                        <span class="jb-text">Technical Project Management</span>
+                    </li>
+                    <li class="jb-item">
+                        <span class="jb-bullet"></span>
+                        <span class="jb-text">Threadbuild</span>
+                    </li>
+                    <li class="jb-item">
+                        <span class="jb-bullet"></span>
+                        <span class="jb-text">Structure your pointers</span>
+                    </li>
+                    <li class="jb-item">
+                        <span class="jb-bullet"></span>
+                        <span class="jb-text">4SA Method</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="jb-collapsed-view">
+                <div class="jb-icon-circle">1</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="project-title">Technical Project Management</h1>
+                <button class="btn-submit">Submit task</button>
+            </div>
+
+            <div class="project-summary">
+                <div class="summary-box">
+                    <h3>Explore the world of management</h3>
+                    <p>As a project manager, you play an important reole in leading a project through initiation,
+                        planning, execution, monitoring, controlling and completion. How? Do you want to manage each and
+                        every step of your life?</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Assets will be rendered here dynamically via script.js -->
+            </div>
+
+            <!-- Floating Action Buttons (Bottom Right) -->
+            <div class="floating-actions">
+                <div class="fab-item"><i class="fa-solid fa-question"></i></div>
+                <div class="fab-item"><i class="fa-solid fa-people-group"></i></div>
+                <div class="fab-item"><i class="fa-solid fa-calendar-days"></i></div>
+            </div>
+
+        </main>
+
+        <!-- Right Sidebar: Notice Board -->
+        <aside class="notice-board">
+            <div class="nb-strip">
+                <div class="nb-close"><i class="fa-solid fa-xmark"></i></div>
+                <div class="nb-text">N<br>o<br>t<br>i<br>c<br>e<br><br>B<br>o<br>a<br>r<br>d</div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
